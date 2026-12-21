@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-palette="rococo" data-mode="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbf9f6">
+  <title>纸岸 · Paper Shore</title>
+  <meta name="description" content="落笔之处，便是岸。 The shore begins where pen meets paper.">
+  <link rel="icon" type="image/svg+xml" href="assets/paper-shore.svg">
+  <link rel="stylesheet" href="assets/app.css?v=visitors-1">
+  <script defer src="assets/visits.js"></script>
+  <script src="data/bank.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="纸岸首页">
+      <img class="brand-mark" src="assets/paper-shore.svg" width="36" height="36" alt="">
+      <span class="wordmark"><span class="brand-name">纸岸</span><span class="brand-en" lang="en">Paper Shore</span></span>
+    </a>
+    <p class="brand-line"><span>落笔之处，便是岸。</span><span lang="en">The shore begins where pen meets paper.</span></p>
+    <button class="icon-button" id="settingsButton" type="button" aria-label="外观设置" aria-haspopup="dialog" aria-controls="settingsDialog" title="外观设置">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.32 5.53L10.31 5.21L10.44 3.14L13.56 3.14L13.69 5.21L14.68 5.53L15.61 6.00L17.16 4.63L19.37 6.84L18.00 8.39L18.47 9.32L18.79 10.31L20.86 10.44L20.86 13.56L18.79 13.69L18.47 14.68L18.00 15.61L19.37 17.16L17.16 19.37L15.61 18.00L14.68 18.47L13.69 18.79L13.56 20.86L10.44 20.86L10.31 18.79L9.32 18.47L8.39 18.00L6.84 19.37L4.63 17.16L6.00 15.61L5.53 14.68L5.21 13.69L3.14 13.56L3.14 10.44L5.21 10.31L5.53 9.32L6.00 8.39L4.63 6.84L6.84 4.63L8.39 6.00Z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+  </header>
+  <main class="shell">
+    <section class="workspace" aria-label="题库浏览">
+      <div class="workspace-head"><div class="title-line"><h1 id="pageTitle">试卷</h1><span class="result-count" id="resultCount"></span></div><div class="view-switch" role="tablist" aria-label="浏览方式"><button class="view-tab active" type="button" data-view="papers" role="tab" aria-selected="true">试卷</button><button class="view-tab" type="button" data-view="questions" role="tab" aria-selected="false">逐题</button></div></div>
+      <div class="filter-row">
+        <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="searchInput" type="search" placeholder="搜索卷名、题干、来源" autocomplete="off" aria-label="搜索卷名、题干、来源"></label>
+        <label class="select-wrap"><span class="sr-only">类型</span><select id="kindFilter"><option value="">全部类型</option><option>高考</option><option>模考</option></select></label>
+        <label class="select-wrap"><span class="sr-only">省份</span><select id="regionFilter"><option value="">全部省份</option></select></label>
+        <label class="select-wrap"><span class="sr-only">年份</span><select id="yearFilter"><option value="">全部年份</option></select></label>
+        <label class="select-wrap"><span class="sr-only">考点一级</span><select id="topic1"><option value="">一级考点</option></select></label>
+        <label class="select-wrap"><span class="sr-only">考点二级</span><select id="topic2"><option value="">二级考点</option></select></label>
+        <label class="select-wrap"><span class="sr-only">考点三级</span><select id="topic3"><option value="">三级考点</option></select></label>
+        <label class="select-wrap" hidden><span class="sr-only">考点四级</span><select id="topic4"><option value="">四级考点</option></select></label>
+        <label class="select-wrap"><span class="sr-only">难度</span><select id="difficultyFilter"><option value="">预估难度</option><option>简单</option><option>中等</option><option>较难</option><option>待核</option></select></label>
+        <button id="resetButton" class="reset-button" type="button">重置</button>
+      </div>
+      <div id="content" class="content-area" aria-live="polite"></div><nav class="pagination" id="pagination" aria-label="分页"></nav>
+    </section>
+    <aside tabindex="-1" class="reader" id="reader" aria-label="原卷预览"><div class="reader-empty"><span class="reader-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 6.5h22l10 10V41H8z"/><path d="M30 7v10h10M15 25h18M15 31h18M15 37h11"/></svg></span><p>选择试卷或题目</p></div></aside>
+  </main>
+  <footer class="site-footer" id="visitorCount" hidden></footer>
+  <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle"><form method="dialog" class="settings-panel"><div class="dialog-head"><h2 id="settingsTitle">外观</h2><button class="icon-button close-button" aria-label="关闭" value="close" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><fieldset><legend>配色</legend><div class="choice-grid" id="paletteChoices"><label class="choice"><input type="radio" name="palette" value="rococo"><span class="swatches rococo-swatches"><i></i><i></i><i></i></span><span>洛可可</span></label><label class="choice"><input type="radio" name="palette" value="dunhuang"><span class="swatches dunhuang-swatches"><i></i><i></i><i></i></span><span>敦煌</span></label><label class="choice"><input type="radio" name="palette" value="morandi"><span class="swatches morandi-swatches"><i></i><i></i><i></i></span><span>莫兰迪</span></label><label class="choice"><input type="radio" name="palette" value="claude"><span class="swatches claude-swatches"><i></i><i></i><i></i></span><span>Claude</span></label><label class="choice"><input type="radio" name="palette" value="slate"><span class="swatches slate-swatches"><i></i><i></i><i></i></span><span>深蓝灰</span></label></div></fieldset><fieldset><legend>显示模式</legend><div class="mode-choices"><label><input type="radio" name="mode" value="auto"><span>跟随系统</span></label><label><input type="radio" name="mode" value="light"><span>亮色</span></label><label><input type="radio" name="mode" value="dark"><span>暗色</span></label></div></fieldset></form></dialog>
+</body></html>

@@ -1,0 +1,14 @@
+/.claude/
+/.impeccable/
+/pages/
+/data/answers/
+/资料/
+/转印/
+/工具/
+/*.csv
+*.tar
+__pycache__/
+*.sqlite3
+*.sqlite3-*
+.env
+.env.*
