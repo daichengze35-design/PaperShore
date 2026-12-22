@@ -77,3 +77,9 @@
   [data-mode="auto"] .claude-swatches { --swatch-surface: #1e1d1b; --swatch-primary: #f2a384; --swatch-accent: #d6b89e; }
   [data-mode="auto"] .slate-swatches { --swatch-surface: #141d28; --swatch-primary: #ffa66a; --swatch-accent: #a6c9ef; }
 }
+
+.site-footer { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: start; }
+.repository-link { display: inline-flex; align-items: flex-start; gap: .4em; min-inline-size: 0; max-inline-size: 100%; min-block-size: 28px; padding-block: 5px; overflow-wrap: anywhere; color: inherit; text-decoration: underline; text-decoration-color: var(--outline); }
+.repository-mark { flex: none; inline-size: 1em; block-size: 1em; margin-block-start: .2em; background: currentColor; mask: url("github-mark.svg") center / contain no-repeat; }
+@media (forced-colors: active) { .repository-mark { background: LinkText; forced-color-adjust: none; } }
+.repository-link:hover, .repository-link:focus-visible { color: var(--ink); text-decoration-color: currentColor; }
