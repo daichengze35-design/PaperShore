@@ -1,0 +1,238 @@
+@font-face {
+  font-family: 'Shore Display Han';
+  src: url('fonts/shore-han.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+5CB8, U+7EB8;
+}
+
+@font-face {
+  font-family: 'Shore Display Latin';
+  src: url('fonts/shore-latin.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+.start-page {
+  --start-gutter: clamp(20px, 5vw, 80px);
+  --start-mute: color-mix(in srgb, var(--muted) 75%, var(--ink));
+  --start-accent: color-mix(in srgb, var(--primary) 82%, var(--ink));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 100svh;
+}
+
+.start-header,
+.start-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: var(--start-gutter);
+}
+
+.start-header {
+  min-block-size: 78px;
+  border-block-end: 1px solid var(--line);
+}
+
+.start-header img { display: block; }
+
+.start-footer {
+  min-block-size: 68px;
+  gap: 16px;
+  color: var(--muted);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.start-main {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  align-items: center;
+  overflow: clip;
+  padding: clamp(40px, 7vh, 88px) var(--start-gutter);
+}
+
+.start-index {
+  inline-size: min(100%, 470px);
+  margin-inline-start: clamp(0px, calc((100vw - 768px) * .26), 21vw);
+}
+
+.start-index h1 {
+  font-family: 'Shore Display Han', 'Songti SC', 'Noto Serif CJK SC', 'STSong', SimSun, serif;
+  font-size: clamp(4rem, 8vw, 6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: .025em;
+}
+
+.start-index h1 span {
+  display: block;
+  margin-block-start: 10px;
+  color: var(--start-accent);
+  font-family: 'Shore Display Latin', Georgia, serif;
+  font-size: clamp(1.5rem, 2.5vw, 2.4rem);
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+
+.start-motto {
+  display: grid;
+  gap: 6px;
+  margin: 24px 0 clamp(32px, 5.7vh, 57px);
+  color: var(--start-mute);
+  line-height: 1.5;
+}
+
+.start-motto [lang="en"] {
+  font-family: 'Shore Display Latin', Georgia, serif;
+  font-size: .9375rem;
+}
+
+.start-subjects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(16px, 3.4vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.start-subjects :is(a, button) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-block-size: 54px;
+  padding: 0 10px 0 2px;
+  border: 0;
+  border-block-start: 1px solid var(--line);
+  background: transparent;
+  font-size: 1rem;
+  text-align: start;
+}
+
+.start-subjects button:disabled {
+  color: var(--start-mute);
+  opacity: 1;
+  cursor: default;
+}
+
+.start-subjects a {
+  border-color: var(--primary);
+  color: var(--start-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.start-subjects a:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--primary-soft) 32%, transparent);
+  color: var(--primary-ink);
+}
+.start-subjects a svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.start-illustration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.start-landscape {
+  position: absolute;
+  inset-inline-end: -1%;
+  inset-block-end: -6%;
+  width: min(79vw, 1120px);
+  height: auto;
+  mask-image: linear-gradient(105deg, transparent 8%, #000 50%);
+}
+
+.start-wash-ink { stop-color: color-mix(in srgb, var(--muted) 50%, var(--primary)); }
+/* Keep the mist and reflected light neutral even when the theme accent is rosy. */
+.start-wash-light {
+  stop-color: var(--muted);
+  stop-color: oklch(from var(--muted) l 0 h);
+}
+.start-wash-disc { fill: color-mix(in srgb, var(--tertiary) 33%, var(--surface)); opacity: .63; }
+
+.start-water-ink { stop-color: color-mix(in srgb, var(--primary) 63%, var(--ink)); }
+.start-ridge, .start-shore-details, .start-boat-wake {
+  fill: none;
+  stroke: color-mix(in srgb, var(--primary) 45%, var(--ink));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.start-ridge { stroke-width: 1.55; opacity: .18; }
+.start-shore-details { stroke-width: 1.75; opacity: .48; }
+.start-fall-base { opacity: .78; }
+.start-boat-hull { fill: color-mix(in srgb, var(--primary) 52%, var(--ink)); opacity: .85; }
+.start-boat-cover { fill: var(--surface); stroke: var(--muted); stroke-width: 1.05; }
+.start-boat-wake { stroke-width: 1.1; opacity: .5; }
+
+.start-moving {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.start-breath {
+  opacity: .68;
+  transform-origin: 60% 61%;
+  animation: shore-breath 8s -1.4s infinite;
+}
+
+.start-mist {
+  opacity: .65;
+  animation: shore-mist 15s -3.2s infinite ease-in-out;
+}
+
+.start-reflection {
+  opacity: .47;
+  animation: shore-reflection 6.5s -1.8s infinite ease-in-out;
+}
+
+.start-fall { animation: shore-fall 3.6s -1s infinite ease-in-out; }
+.start-boat { animation: shore-boat 24s -5s infinite ease-in-out; }
+
+.start-page:not([data-motion="running"]) .start-moving { animation-play-state: paused; }
+
+@keyframes shore-breath {
+  0%, 100% { opacity: .4; transform: translateY(6px) scale(.9); animation-timing-function: cubic-bezier(.4, 0, .32, 1); }
+  38% { opacity: 1; transform: translateY(-13px) scale(1.14); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+}
+
+@keyframes shore-mist {
+  0%, 100% { opacity: .40; transform: translate(-48px, 9px) scaleX(.90); }
+  53% { opacity: .87; transform: translate(50px, -11px) scaleX(1.14); }
+}
+
+@keyframes shore-reflection {
+  0%, 100% { opacity: .29; transform: translateX(-19px) scaleX(.83); }
+  45% { opacity: .74; transform: translateX(18px) scaleX(1.10); }
+}
+
+@keyframes shore-fall {
+  0%, 100% { opacity: .27; transform: translateY(-3px); }
+  57% { opacity: .80; transform: translateY(8px); }
+}
+
+@keyframes shore-boat {
+  0%, 100% { transform: translate(-50px, 2px) rotate(-.7deg); }
+  51% { transform: translate(42px, -5px) rotate(.7deg); }
+}
+
+@media (max-width: 620px) {
+  .start-header { min-block-size: 66px; }
+  .start-header img { width: 36px; height: 36px; }
+  .start-main { padding-block: 35px 126px; }
+  .start-index { margin-inline: auto; }
+  .start-footer { min-block-size: 56px; }
+  .start-landscape { width: 145vw; inset-inline-end: -16%; inset-block-end: -4%; opacity: .84; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-page .icon-button { transition: none; }
+  .start-moving { animation: none; }
+}

@@ -1,0 +1,33 @@
+.topbar{grid-template-columns:minmax(0,1fr) auto}
+#settingsButton{grid-column:2;grid-row:1}
+.full-question{margin:0 0 12px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.full-question h3,.politics-subparts h3{margin:0 0 9px;font-size:13px;line-height:1.5}
+.full-question-text,.question-block-text{display:block!important;min-width:0;overflow:visible;overflow-wrap:anywhere;white-space:pre-wrap;font-size:15px;line-height:1.85;color:var(--ink)}
+.question-block-text{padding:6px 0}
+.question-block-details{margin:0 0 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.question-block-details summary{padding:10px 12px;cursor:pointer;color:var(--primary);font-size:12px;font-weight:620}
+.question-block-sequence{padding:0 13px 13px}
+.politics-block-image{margin:8px 0;background:var(--surface)}
+.politics-block-image img,.politics-image img{display:block;width:auto;height:auto;max-width:100%;margin:0 auto}
+.politics-prompt-hit{color:var(--primary-ink);background:var(--primary-soft);box-shadow:0 1px var(--primary);font-weight:650}
+.politics-clips,.politics-images{display:grid;gap:10px;margin:0 0 12px}
+.politics-clip{margin:0}
+.clip-stage{position:relative;min-width:0;width:100%;background:#fff}
+.clip-stage canvas{display:block;width:100%;height:auto;cursor:zoom-in}
+.clip-pins{position:absolute;inset:0;pointer-events:none}
+.clip-pin{position:absolute;z-index:1;min-width:32px;min-height:27px;padding:3px 5px;transform:translate(-50%,-50%);border:1px solid #17242b;background:#fff;color:#17242b;border-radius:4px;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap;box-shadow:0 1px 4px #0007;pointer-events:auto}
+.clip-pin.hit{border:2px solid #17242b;background:#f3cb68;color:#111}
+.clip-pin:focus-visible{outline:3px solid var(--tertiary);outline-offset:2px}
+.politics-images .politics-image{margin:0}
+.politics-subparts{display:grid;gap:7px;margin:12px 0}
+.politics-subpart{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);scroll-margin:12px}
+.politics-subpart.topic-hit{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-ink);box-shadow:inset 3px 0 var(--primary)}
+.politics-subpart-head{display:flex;align-items:center;gap:9px;min-height:24px}
+.politics-subpart-head strong{font-size:13px}
+.politics-subpart p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.politics-subpart.topic-hit p{color:var(--primary-ink)}
+.politics-subpart-text{margin-top:7px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.75}
+.subpart-note{margin:8px 0;color:var(--muted);font-size:12px;line-height:1.5}
+.politics-question .answer-details{margin-top:12px}
+@media(max-width:760px){.topbar{grid-template-columns:minmax(0,1fr) auto}.clip-pin{min-width:30px;min-height:26px;font-size:11px}.full-question{padding:12px}}
+@media(prefers-reduced-motion:reduce){.politics-question *{scroll-behavior:auto!important}}

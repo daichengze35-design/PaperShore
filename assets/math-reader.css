@@ -1,0 +1,17 @@
+/* Math-only additions; layout and themes come from the existing reader. */
+body[data-subject="math"] .topbar { grid-template-columns: minmax(0, 1fr) auto; }
+body[data-subject="math"] .reader-title small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body[data-subject="math"] .question-list button { grid-template-columns: 2.2rem minmax(0, 1fr) auto; gap: .5rem; }
+body[data-subject="math"] .question-kind { color: var(--muted); font-size: 12px; }
+body[data-subject="math"] .subparts { display: grid; gap: .4rem; margin: .65rem 0 0; padding: 0; list-style: none; }
+body[data-subject="math"] .subpart { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .35rem; padding: .4rem .5rem; border-inline-start: 3px solid transparent; border-radius: 4px; font-size: 13px; overflow-wrap: anywhere; }
+body[data-subject="math"] .subpart.hit { border-inline-start-color: var(--primary); background: var(--surface); color: var(--ink); }
+body[data-subject="math"] .subpart-no { font-variant-numeric: tabular-nums; font-weight: 650; }
+body[data-subject="math"] .solution img { width: auto; height: auto; }
+body[data-subject="math"] .answer-link { display: inline-flex; margin-top: .85rem; }
+body[data-subject="math"] .pending { white-space: pre-wrap; }
+@media (max-width: 760px) {
+  body[data-subject="math"].mobile-reading { overflow: hidden; }
+  body[data-subject="math"].mobile-reading .reader { position: fixed; inset: 0; display: flex; z-index: 5; height: 100dvh; min-height: 0; border-radius: 0; }
+  body[data-subject="math"] .reader-title strong { max-width: unset; }
+}

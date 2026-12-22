@@ -8,41 +8,128 @@
   <title>纸岸 · Paper Shore</title>
   <meta name="description" content="落笔之处，便是岸。 The shore begins where pen meets paper.">
   <link rel="icon" type="image/svg+xml" href="assets/paper-shore.svg">
+  <script src="assets/start-route.js"></script>
+  <script src="assets/appearance.js"></script>
+  <script src="assets/bank-entry.js?v=1"></script>
+  <link rel="stylesheet" href="assets/bank-entry.css?v=1">
   <link rel="stylesheet" href="assets/app.css?v=visitors-1">
+  <link rel="stylesheet" href="assets/start.css?v=ink-3">
+  <script defer src="assets/start.js?v=ink-3"></script>
   <script defer src="assets/visits.js"></script>
-  <script src="data/bank.js"></script>
-  <script defer src="assets/app.js"></script>
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="index.html" aria-label="纸岸首页">
-      <img class="brand-mark" src="assets/paper-shore.svg" width="36" height="36" alt="">
-      <span class="wordmark"><span class="brand-name">纸岸</span><span class="brand-en" lang="en">Paper Shore</span></span>
-    </a>
-    <p class="brand-line"><span>落笔之处，便是岸。</span><span lang="en">The shore begins where pen meets paper.</span></p>
+<body class="start-page">
+  <header class="start-header">
+    <img src="assets/paper-shore.svg" width="40" height="40" alt="">
     <button class="icon-button" id="settingsButton" type="button" aria-label="外观设置" aria-haspopup="dialog" aria-controls="settingsDialog" title="外观设置">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.32 5.53L10.31 5.21L10.44 3.14L13.56 3.14L13.69 5.21L14.68 5.53L15.61 6.00L17.16 4.63L19.37 6.84L18.00 8.39L18.47 9.32L18.79 10.31L20.86 10.44L20.86 13.56L18.79 13.69L18.47 14.68L18.00 15.61L19.37 17.16L17.16 19.37L15.61 18.00L14.68 18.47L13.69 18.79L13.56 20.86L10.44 20.86L10.31 18.79L9.32 18.47L8.39 18.00L6.84 19.37L4.63 17.16L6.00 15.61L5.53 14.68L5.21 13.69L3.14 13.56L3.14 10.44L5.21 10.31L5.53 9.32L6.00 8.39L4.63 6.84L6.84 4.63L8.39 6.00Z"/><circle cx="12" cy="12" r="3"/></svg>
     </button>
   </header>
-  <main class="shell">
-    <section class="workspace" aria-label="题库浏览">
-      <div class="workspace-head"><div class="title-line"><h1 id="pageTitle">试卷</h1><span class="result-count" id="resultCount"></span></div><div class="view-switch" role="tablist" aria-label="浏览方式"><button class="view-tab active" type="button" data-view="papers" role="tab" aria-selected="true">试卷</button><button class="view-tab" type="button" data-view="questions" role="tab" aria-selected="false">逐题</button></div></div>
-      <div class="filter-row">
-        <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="searchInput" type="search" placeholder="搜索卷名、题干、来源" autocomplete="off" aria-label="搜索卷名、题干、来源"></label>
-        <label class="select-wrap"><span class="sr-only">类型</span><select id="kindFilter"><option value="">全部类型</option><option>高考</option><option>模考</option></select></label>
-        <label class="select-wrap"><span class="sr-only">省份</span><select id="regionFilter"><option value="">全部省份</option></select></label>
-        <label class="select-wrap"><span class="sr-only">年份</span><select id="yearFilter"><option value="">全部年份</option></select></label>
-        <label class="select-wrap"><span class="sr-only">考点一级</span><select id="topic1"><option value="">一级考点</option></select></label>
-        <label class="select-wrap"><span class="sr-only">考点二级</span><select id="topic2"><option value="">二级考点</option></select></label>
-        <label class="select-wrap"><span class="sr-only">考点三级</span><select id="topic3"><option value="">三级考点</option></select></label>
-        <label class="select-wrap" hidden><span class="sr-only">考点四级</span><select id="topic4"><option value="">四级考点</option></select></label>
-        <label class="select-wrap"><span class="sr-only">难度</span><select id="difficultyFilter"><option value="">预估难度</option><option>简单</option><option>中等</option><option>较难</option><option>待核</option></select></label>
-        <button id="resetButton" class="reset-button" type="button">重置</button>
-      </div>
-      <div id="content" class="content-area" aria-live="polite"></div><nav class="pagination" id="pagination" aria-label="分页"></nav>
-    </section>
-    <aside tabindex="-1" class="reader" id="reader" aria-label="原卷预览"><div class="reader-empty"><span class="reader-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 6.5h22l10 10V41H8z"/><path d="M30 7v10h10M15 25h18M15 31h18M15 37h11"/></svg></span><p>选择试卷或题目</p></div></aside>
+  <main class="start-main">
+    <div class="start-illustration" aria-hidden="true">
+      <svg class="start-landscape" viewBox="0 0 920 620" focusable="false">
+        <defs>
+          <radialGradient id="shoreLight">
+            <stop class="start-wash-light" stop-opacity=".32"/>
+            <stop class="start-wash-light" offset=".46" stop-opacity=".18"/>
+            <stop class="start-wash-light" offset="1" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="shoreFar" x2="0" y2="1" gradientUnits="objectBoundingBox">
+            <stop class="start-wash-ink" stop-opacity=".32"/>
+            <stop class="start-wash-ink" offset=".94" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="shoreMist">
+            <stop class="start-wash-light" stop-opacity=".42"/>
+            <stop class="start-wash-light" offset=".42" stop-opacity=".26"/>
+            <stop class="start-wash-light" offset="1" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="shoreReflection">
+            <stop class="start-wash-light" stop-opacity=".57"/>
+            <stop class="start-wash-light" offset=".52" stop-opacity=".2"/>
+            <stop class="start-wash-light" offset="1" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="shoreFall" x2="0" y2="1" gradientUnits="objectBoundingBox">
+            <stop class="start-water-ink" stop-opacity=".28"/>
+            <stop class="start-water-ink" offset=".25" stop-opacity=".63"/>
+            <stop class="start-water-ink" offset=".82" stop-opacity=".55"/>
+            <stop class="start-water-ink" offset="1" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="shoreRiver" x2="0" y2="1" gradientUnits="objectBoundingBox">
+            <stop class="start-wash-light" stop-opacity=".30"/>
+            <stop class="start-wash-ink" offset=".38" stop-opacity=".2"/>
+            <stop class="start-wash-ink" offset="1" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="shoreNear" x2=".22" y2="1" gradientUnits="objectBoundingBox">
+            <stop class="start-wash-ink" stop-opacity=".37"/>
+            <stop class="start-wash-ink" offset=".60" stop-opacity=".15"/>
+            <stop class="start-wash-ink" offset="1" stop-opacity="0"/>
+          </linearGradient>
+          <path id="shoreRiverShape" d="M920 382c-80 15-122 14-174 27-41 10-77 30-126 34-56 5-123 2-182 11 41 5 84 13 110 24 21 10 26 32-21 52-41 18-92 36-168 77h561Z"/>
+          <clipPath id="shoreRiverClip" clipPathUnits="userSpaceOnUse">
+            <use href="#shoreRiverShape"/>
+          </clipPath>
+        </defs>
+        <g class="start-breath start-moving">
+          <ellipse cx="626" cy="286" rx="290" ry="247" fill="url(#shoreLight)"/>
+        </g>
+        <circle class="start-wash-disc" cx="610" cy="133" r="43"/>
+        <path fill="url(#shoreFar)" d="M0 475c70-5 129-41 165-55 53-22 88-32 117-51 43-29 50-68 77-77 21-6 30 17 49 20 21 2 40-35 60-49 20-13 29 14 39 7 27-17 44-61 68-71 24-11 32 24 47 23 17-2 33-49 56-61 12-7 21 10 30 7 15-5 28-37 57-49 14-6 32 19 39 33l26 35 21 9 28 41 41 20v271H0Z"/>
+        <g class="start-ridge">
+          <path d="M468 269c12-3 22 15 34 13m63-65c-8 14-9 29-31 49l-17 26m49-51c-1 22-16 31-21 48m83-60c19-18 28-40 44-47m6 16-13 21-10 8m84-71 13-18 13-6 14 17 10 20m-37-5c-4 28-21 37-25 63m39-55c9 27 5 45 25 70m2-24 9 23 15 16m-119-73c-8 21-24 24-29 43m166 6c14 15 17 24 31 29"/>
+          <path d="M432 303c-11 22-31 27-46 32m-32-29c-13 19-34 22-44 45m267-83c-4 8-2 18-10 25m243-94 11 19 19 10m-323 86-12 9m363-52 18 10"/>
+        </g>
+        <g class="start-mist start-moving">
+          <ellipse cx="649" cy="363" rx="309" ry="41" fill="url(#shoreMist)"/>
+          <ellipse cx="748" cy="365" rx="244" ry="26" fill="url(#shoreMist)"/>
+        </g>
+        <path fill="url(#shoreNear)" d="M0 514c58-15 123-29 166-43 66-21 105-51 150-55 51-4 78-8 112-34 32-24 47-33 76-32 18 1 40 15 63 12 46-6 70-44 109-54 26-7 41 1 51 6 21 12 32 5 47-12 19-21 33-27 52-21 36 12 55 55 94 56v252H0Z"/>
+        <g class="start-ridge">
+          <path d="M420 395c25-11 41-29 75-32m-59 44c24-6 49-25 69-23m119-36c15-12 38-24 51-25m-48 40c12-11 25-13 39-17m116-34 20-19 16-3 25 14m-37 3c-15 12-32 21-39 35"/>
+          <path d="m685 318-19 17-11 9m-4 8-12 13m183-46 16 11 14 22m-29-16 11 20m-338 21 13 2 16 7"/>
+        </g>
+        <use href="#shoreRiverShape" fill="url(#shoreRiver)"/>
+        <path class="start-fall-base" fill="url(#shoreFall)" d="M727 289c-2 51 3 67-7 87-5 11-14 24-12 43 8-7 15-12 26-15 3-13 9-26 13-53 3-18-1-43 3-63-8 1-14 5-23 1Z"/>
+        <g class="start-fall start-moving" fill="url(#shoreFall)">
+          <path d="M730 297c-2 26 3 53-3 72-4 11-8 21-8 36l6-3c1-15 8-25 12-37 5-19 1-42 3-68Z"/>
+          <path d="M743 296c-3 23 1 51-8 75l4-2c8-24 6-48 9-74Z"/>
+        </g>
+        <g clip-path="url(#shoreRiverClip)">
+          <g class="start-reflection start-moving" fill="url(#shoreReflection)">
+            <ellipse cx="750" cy="432" rx="77" ry="7"/>
+            <ellipse cx="740" cy="445" rx="146" ry="8"/>
+            <ellipse cx="702" cy="468" rx="164" ry="7"/>
+            <ellipse cx="748" cy="498" rx="142" ry="6"/>
+          </g>
+        </g>
+        <g class="start-shore-details">
+          <path d="M774 365c15-2 30-10 38-18l24-1-12 10-16 5m-8-6v-14m13 13v-13m-20 2c5-2 9-5 13-11 4 5 9 8 15 9m14 16c12-11 15-31 14-45m-1 14-14-9m13 3 14-12m-25 13 7-7 11-1 15-9m-9 14-4 6-9 2m10-28c8 1 10-6 13-7m-14 26 10-1 9-7"/>
+          <path d="M565 416c7-10 12-18 18-30m-15 29c6-3 12-8 14-14m-24 16c0-8-1-12-4-18m12 18c1-10 0-20-1-22m10 20c3-5 8-7 13-9m-42 11c-4-9-7-11-11-17m20 15c-2-6-5-10-8-13"/>
+        </g>
+        <g class="start-boat start-moving">
+          <path class="start-boat-wake" d="M609 512c21 1 51 1 78-2m-60 9c18 1 29 1 44-1"/>
+          <path class="start-boat-hull" d="M618 501c17 2 45 1 70-5-8 8-20 12-36 13-15 1-27-1-34-8Z"/>
+          <path class="start-boat-cover" d="M635 501c3-9 8-15 14-16 8-1 14 4 20 13Z"/>
+          <path class="start-boat-wake" d="m673 498 19 13m-21-13 2-9m-2-2 3 1"/>
+        </g>
+      </svg>
+    </div>
+    <div class="start-index">
+      <h1>纸岸 <span lang="en">Paper Shore</span></h1>
+      <p class="start-motto"><span>落笔之处，便是岸。</span><span lang="en">The shore begins where pen meets paper.</span></p>
+      <nav aria-label="学科入口">
+        <ul class="start-subjects">
+          <li><a href="math.html">数学<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li>
+          <li><a href="physics.html">物理<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li>
+          <li><button type="button" disabled>化学</button></li>
+          <li><button type="button" disabled>生物</button></li>
+          <li><button type="button" disabled>历史</button></li>
+          <li><a href="geography.html">地理<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li>
+          <li><a href="politics.html">政治<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li>
+        </ul>
+      </nav>
+    </div>
   </main>
-  <footer class="site-footer" id="visitorCount" hidden></footer>
-  <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle"><form method="dialog" class="settings-panel"><div class="dialog-head"><h2 id="settingsTitle">外观</h2><button class="icon-button close-button" aria-label="关闭" value="close" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><fieldset><legend>配色</legend><div class="choice-grid" id="paletteChoices"><label class="choice"><input type="radio" name="palette" value="rococo"><span class="swatches rococo-swatches"><i></i><i></i><i></i></span><span>洛可可</span></label><label class="choice"><input type="radio" name="palette" value="dunhuang"><span class="swatches dunhuang-swatches"><i></i><i></i><i></i></span><span>敦煌</span></label><label class="choice"><input type="radio" name="palette" value="morandi"><span class="swatches morandi-swatches"><i></i><i></i><i></i></span><span>莫兰迪</span></label><label class="choice"><input type="radio" name="palette" value="claude"><span class="swatches claude-swatches"><i></i><i></i><i></i></span><span>Claude</span></label><label class="choice"><input type="radio" name="palette" value="slate"><span class="swatches slate-swatches"><i></i><i></i><i></i></span><span>深蓝灰</span></label></div></fieldset><fieldset><legend>显示模式</legend><div class="mode-choices"><label><input type="radio" name="mode" value="auto"><span>跟随系统</span></label><label><input type="radio" name="mode" value="light"><span>亮色</span></label><label><input type="radio" name="mode" value="dark"><span>暗色</span></label></div></fieldset></form></dialog>
-</body></html>
+  <footer class="start-footer">
+    <span id="visitorCount" hidden></span>
+  </footer>
+</body>
+</html>

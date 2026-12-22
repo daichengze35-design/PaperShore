@@ -1,0 +1,30 @@
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-bank-entry="native"]::view-transition-group(root) {
+    animation-duration: 220ms;
+  }
+
+  html[data-bank-entry="native"]::view-transition-old(root) {
+    animation: bank-entry-out 180ms ease-out both;
+  }
+
+  html[data-bank-entry="native"]::view-transition-new(root) {
+    animation: bank-entry-in 220ms ease-out both;
+  }
+
+  html[data-bank-entry="fallback"] .shell {
+    animation: bank-entry-in 220ms ease-out;
+  }
+}
+
+@keyframes bank-entry-out {
+  to { opacity: 0; }
+}
+
+@keyframes bank-entry-in {
+  from { opacity: .68; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
