@@ -1,0 +1,10 @@
+alibabacloud-dypnsapi20170525==3.0.0
+alibabacloud-tea-openapi==0.4.9
+anyio==4.16.0
+argon2-cffi==25.1.0
+cryptography==50.0.2
+fastapi==0.168.4
+pillow==13.0.0
+pypdfium2==5.16.0
+python-multipart==0.0.37
+uvicorn==0.58.0
