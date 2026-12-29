@@ -49,7 +49,7 @@ function focusPanel(item, filters) {
   else if (paths[0] === '待核' && item.shared.length) paths.push('整题：' + describe(item.shared[0]));
   const buttons = item.siblings.map(sibling => {
     const current = sibling === item;
-    const hit = filters.active() && filters.matches(sibling);
+    const hit = item.paper.subject !== 'physics' && filters.active() && filters.matches(sibling);
     const key = sibling.focus ? `data-part="${esc(sibling.focus)}"` : `data-jump="${esc(sibling.n)}"`;
     return `<button type="button" class="small-button${current ? ' here' : ''}${current || hit ? ' marked' : ''}"
       ${key} data-index="${sibling.position}" aria-pressed="${current}" aria-label="第 ${esc(sibling.label)} 题">${esc(sibling.tab)}</button>`;
