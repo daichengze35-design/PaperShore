@@ -25,16 +25,27 @@ function heading(paper, item, q) {
     </div></div>`;
 }
 
+function historyDownloads(paper) {
+  const exam = fileUrl(fileAt(paper, paper.file));
+  const answer = fileUrl(fileAt(paper, paper.answer));
+  const link = (url, name) => url ? `<a class="small-button" href="${esc(url)}" download="${name}">${name}</a>` : '';
+  if (exam === answer) return link(exam, '试题（含解答）.pdf');
+  return link(exam, '试题.pdf') + link(answer, '解答.pdf');
+}
+
 function directory(paper, filters) {
   const rows = paper.items.map(item => {
     const hit = filters.active() && filters.matches(item);
     return `<button type="button" class="question-row${hit ? ' hit' : ''}" data-jump="${esc(item.n)}" data-index="${item.position}">
       <span class="question-no">${esc(label(item))}</span><span class="question-topic">${esc(topic(item))} · ${esc(item.diff)}</span></button>`;
   });
-  const links = paper.files.filter(fileUrl).map(f => `<a class="small-button" ${linkAttrs(fileUrl(f))}>${esc(f.name)}</a>`);
+  const downloadsOnly = paper.subject === 'history';
+  const links = downloadsOnly ? historyDownloads(paper)
+    : paper.files.filter(fileUrl).map(f => `<a class="small-button" ${linkAttrs(fileUrl(f))}>${esc(f.name)}</a>`).join('');
+  const contents = `<section class="question-list">${rows.join('')}</section><div class="attachments">${links}</div>`;
+  if (downloadsOnly) return contents;
   const answers = pictures(paper.answerPages, '整卷答案', true);
-  return `<section class="question-list">${rows.join('')}</section><div class="attachments">${links.join('')}</div>`
-    + pictures(paper.pages, '原卷', true)
+  return contents + pictures(paper.pages, '原卷', true)
     + (answers ? `<details class="answer-details"><summary>整卷答案</summary>${answers}</details>` : '');
 }
 
